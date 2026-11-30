@@ -96,15 +96,18 @@ export default function Chrome({ homeHref }: { homeHref?: string }) {
         <button
           onClick={() => goTo(ids[0])}
           aria-label="SkilliZee Pro: back to start"
-          className="flex items-center gap-3 cursor-pointer hover:scale-[1.03] transition-transform"
+          className="flex items-center gap-6 cursor-pointer hover:scale-[1.03] transition-transform"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={LOGO_MARK}
-            alt="SkilliZee Pro"
-            className="h-10 sm:h-11 w-auto"
-            style={{ filter: "drop-shadow(0 0 1.5px rgba(255,255,255,0.95)) drop-shadow(0 0 8px rgba(255,255,255,0.65))" }}
-          />
+          <span className="relative inline-flex">
+            {/* Frosted-glass box that fades in at night so the blue logo stays clear */}
+            <span
+              aria-hidden
+              className="absolute -inset-x-3 -inset-y-1.5 rounded-2xl bg-white/75 backdrop-blur-md border border-white/80 shadow-[0_10px_30px_-12px_rgba(10,12,40,0.6)]"
+              style={{ opacity: "var(--mc-night, 0)" }}
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={LOGO_MARK} alt="SkilliZee Pro" className="relative h-10 sm:h-11 w-auto" />
+          </span>
           <span
             className={`hidden sm:block font-mono text-[10px] font-bold uppercase tracking-[0.18em] leading-tight text-left ${onHero ? "text-white" : "text-[color:var(--mc-sub)]"}`}
             style={{ textShadow: onHero ? "0 1px 10px rgba(70,60,170,0.4)" : "none" }}

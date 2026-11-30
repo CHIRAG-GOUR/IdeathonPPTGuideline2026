@@ -148,7 +148,8 @@ export default function Deck({ homeHref }: { homeHref?: string }) {
   const { scrollYProgress } = useScroll({ container: scroller });
   const head = useTransform(scrollYProgress, (v) => mixHex("#26245c", "#ffffff", nightT(v)));
   const sub = useTransform(scrollYProgress, (v) => mixHex("#5d5b8f", "#c9ccff", nightT(v)));
-  const skyText = { "--mc-head": head, "--mc-sub": sub } as unknown as MotionStyle;
+  const night = useTransform(scrollYProgress, (v) => String(Math.round(nightT(v) * 1000) / 1000));
+  const skyText = { "--mc-head": head, "--mc-sub": sub, "--mc-night": night } as unknown as MotionStyle;
 
   return (
     <ScrollerCtx.Provider value={pager}>
