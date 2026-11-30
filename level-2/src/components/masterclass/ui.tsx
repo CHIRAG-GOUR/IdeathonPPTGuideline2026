@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { ReactNode, useState } from "react";
+import { ReactNode, useLayoutEffect, useRef, useState } from "react";
 import { Check, Copy, NotebookPen } from "lucide-react";
 import { useNotes } from "./Notes";
 import { deck } from "@/content/masterclass";
@@ -51,6 +51,47 @@ export function Label({ children, className = "" }: { children: ReactNode; class
   );
 }
 
+/* ── Fit-to-screen: on laptop/desktop, scale a page's content down (never up)
+   so it always fits above the bottom edge, whatever the screen height. ── */
+function FitBox({ children }: { children: ReactNode }) {
+  const outer = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+
+  useLayoutEffect(() => {
+    const fit = () => {
+      const o = outer.current;
+      const i = inner.current;
+      if (!o || !i) return;
+      if (window.innerWidth < 1024) return setScale(1); // phones/tablets: natural scrolling
+      const s = Math.min(1, o.clientHeight / i.offsetHeight); // offsetHeight ignores the transform
+      setScale(Math.max(0.6, Math.round(s * 1000) / 1000));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    if (outer.current) ro.observe(outer.current);
+    if (inner.current) ro.observe(inner.current);
+    window.addEventListener("resize", fit);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", fit);
+    };
+  }, []);
+
+  return (
+    <div ref={outer} className="relative w-full lg:flex-1 lg:min-h-0 flex items-center justify-center">
+      <div
+        ref={inner}
+        data-fit={scale}
+        className="w-full max-w-6xl mx-auto"
+        style={scale < 1 ? { transform: `scale(${scale})`, transformOrigin: "50% 50%" } : undefined}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
 /* ── One full-screen page of the deck ── */
 export function Section({
   id,
@@ -75,9 +116,9 @@ export function Section({
     <section
       id={id}
       data-section
-      className="relative snap-start min-h-[100svh] flex flex-col justify-center px-5 sm:px-8 lg:px-20 pt-20 pb-12 lg:pt-[70px] lg:pb-6"
+      className="relative snap-start min-h-[100svh] lg:h-[100svh] lg:min-h-0 flex flex-col justify-center px-5 sm:px-8 lg:px-20 pt-20 pb-12 lg:pt-[72px] lg:pb-8"
     >
-      <div className="w-full max-w-6xl mx-auto">
+      <FitBox>
         {title && (
           <header className="mb-5 lg:mb-5 flex items-end justify-between gap-6">
             <div className="min-w-0">
@@ -100,7 +141,7 @@ export function Section({
           </header>
         )}
         {children}
-      </div>
+      </FitBox>
 
       {/* Mentor notes */}
       <AnimatePresence>

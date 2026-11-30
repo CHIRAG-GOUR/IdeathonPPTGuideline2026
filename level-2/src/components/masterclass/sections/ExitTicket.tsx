@@ -76,7 +76,7 @@ export default function ExitTicket() {
         </Reveal>
 
         <Reveal delay={0.3} className="h-full min-h-[240px] flex flex-col">
-          <ImageSlot src={d.image.src} label={d.image.label} className="w-full h-full min-h-[240px]" />
+          <ImageSlot src={d.image.src} fallbacks={d.image.fallbacks} label={d.image.label} className="w-full h-full min-h-[240px]" />
         </Reveal>
       </div>
 

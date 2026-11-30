@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ExternalLink, Presentation, Clock, ShieldCheck, ArrowRight, Check } from "lucide-react";
+import { ExternalLink, ShieldCheck, ArrowRight, Check } from "lucide-react";
 import { deck } from "@/content/masterclass";
-import { Section, Card, Reveal, Label } from "../ui";
+import { Section, Reveal } from "../ui";
 import { Toolbox } from "../Illustrations";
 
 /** The realistic toolkit: the 4 tools students actually use today. */
@@ -45,48 +45,22 @@ export default function Toolkit() {
         ))}
       </div>
 
-      <div className="mt-4 grid md:grid-cols-[1fr_1fr_1.6fr] gap-3">
-        <Reveal delay={0.4}>
-          <Card className="h-full p-4">
-            <Label className="flex items-center gap-2">
-              <Presentation size={14} className="text-[#4b47a8]" /> Teacher demo only
-            </Label>
-            <ul className="mt-2 space-y-1">
-              {d.demo.map((x) => (
-                <li key={x} className="text-[14px] font-semibold text-ink">{x}</li>
-              ))}
-            </ul>
-          </Card>
-        </Reveal>
-        <Reveal delay={0.5}>
-          <Card className="h-full p-4">
-            <Label className="flex items-center gap-2">
-              <Clock size={14} className="text-ink-soft" /> Later / older students
-            </Label>
-            <ul className="mt-2 space-y-1">
-              {d.later.map((x) => (
-                <li key={x} className="text-[14px] font-semibold text-ink">{x}</li>
-              ))}
-            </ul>
-          </Card>
-        </Reveal>
-        <Reveal delay={0.6}>
-          <div className="h-full rounded-3xl bg-coral-soft/90 border border-coral/30 p-4">
-            <p className="flex items-center gap-2 font-display text-[12.5px] font-extrabold uppercase text-coral-deep">
-              <ShieldCheck size={15} /> AI is an enabler, not a substitute
-            </p>
-            <div className="mt-2 flex flex-wrap items-center gap-1.5">
-              {d.principle.map((w, i) => (
-                <span key={w} className="flex items-center gap-1.5">
-                  <span className={`rounded-full px-3 py-1 text-[13px] font-bold ${i === 0 ? "bg-coral text-white" : "bg-white text-ink border border-line"}`}>{w}</span>
-                  {i < d.principle.length - 1 && <ArrowRight size={14} className="text-coral" />}
-                </span>
-              ))}
-            </div>
-            <p className="mt-2 text-[13px] font-medium text-ink leading-snug">{d.aiNote}</p>
+      <Reveal delay={0.45}>
+        <div className="mt-4 rounded-3xl bg-coral-soft/90 border border-coral/30 px-5 py-4 flex flex-col md:flex-row md:items-center gap-3 md:gap-6">
+          <p className="flex items-center gap-2 font-display text-[13px] font-extrabold uppercase text-coral-deep shrink-0">
+            <ShieldCheck size={16} /> AI is an enabler, not a substitute
+          </p>
+          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+            {d.principle.map((w, i) => (
+              <span key={w} className="flex items-center gap-1.5">
+                <span className={`rounded-full px-3 py-1 text-[13px] font-bold ${i === 0 ? "bg-coral text-white" : "bg-white text-ink border border-line"}`}>{w}</span>
+                {i < d.principle.length - 1 && <ArrowRight size={14} className="text-coral" />}
+              </span>
+            ))}
           </div>
-        </Reveal>
-      </div>
+          <p className="text-[13px] font-medium text-ink leading-snug">{d.aiNote}</p>
+        </div>
+      </Reveal>
     </Section>
   );
 }

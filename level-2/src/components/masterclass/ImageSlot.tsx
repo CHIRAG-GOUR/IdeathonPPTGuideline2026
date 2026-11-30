@@ -14,20 +14,27 @@ export default function ImageSlot({
   label,
   className = "",
   rounded = "rounded-3xl",
+  fallbacks = [],
 }: {
   src: string;
   label: string;
   className?: string;
   rounded?: string;
+  /** Tried in order if `src` is missing (e.g. a new photo that isn't generated yet). */
+  fallbacks?: string[];
 }) {
-  const [failed, setFailed] = useState(false);
+  const chain = [src, ...fallbacks];
+  const [idx, setIdx] = useState(0);
+  const failed = idx >= chain.length;
+  const current = chain[Math.min(idx, chain.length - 1)];
   const imgRef = useRef<HTMLImageElement>(null);
+  const next = () => setIdx((i) => i + 1);
 
   // An image can fail before React hydrates and misses onError; check once mounted.
   useEffect(() => {
     const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth === 0) setFailed(true);
-  }, []);
+    if (img && img.complete && img.naturalWidth === 0) next();
+  }, [idx]);
 
   if (failed) {
     return (
@@ -46,10 +53,11 @@ export default function ImageSlot({
   return (
     <div className={`group relative overflow-hidden bg-white/60 shadow-[0_24px_60px_-30px_rgba(60,50,160,0.45)] ${rounded} ${className}`}>
       <motion.img
+        key={current}
         ref={imgRef}
-        src={src}
+        src={current}
         alt={label}
-        onError={() => setFailed(true)}
+        onError={next}
         initial={{ scale: 1.12 }}
         whileInView={{ scale: 1 }}
         viewport={{ once: false, amount: 0.3 }}

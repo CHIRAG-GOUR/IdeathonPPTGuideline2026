@@ -96,20 +96,20 @@ export const deck = {
   terms: {
     eyebrow: "Startup words, made simple",
     title: "Talk like a founder",
-    lead: "Each word with a simple meaning, and what it means for SipBuddy.",
+    lead: "Each word, with SipBuddy as the example.",
     list: [
-      { term: "Problem", means: "Something that hurts or annoys real people.", eg: "Students forget to drink water at school and get headaches." },
-      { term: "User", means: "The person who uses the product.", eg: "Riya, who carries SipBuddy to class." },
-      { term: "Customer", means: "The person who pays. Not always the user!", eg: "Riya's parents, or a school buying for a whole class." },
-      { term: "Target audience", means: "The exact group you build for.", eg: "Students aged 10–15 in day schools, and their parents." },
-      { term: "Market size", means: "Everyone who could buy → those you can reach → year-one buyers.", eg: "All school kids in our city → 20 schools near us → 500 bottles in year one." },
-      { term: "Solution", means: "Your idea that fixes the root cause.", eg: "A bottle that reminds you to sip every 45 minutes." },
-      { term: "Prototype", means: "A rough model to test the idea.", eg: "A normal bottle with an LED and a buzzer taped on." },
-      { term: "MVP", full: "Minimum Viable Product", means: "The simplest version real customers can use and give feedback on.", eg: "A clip-on ring that blinks every 45 minutes. No app yet." },
-      { term: "USP", full: "Unique Selling Point", means: "What makes you different from others.", eg: "Reminds you without a phone, so it works in class." },
-      { term: "Cost & selling price", means: "What it costs you to make vs what you charge.", eg: "Costs ₹450 to make, sells for ₹750." },
-      { term: "Margin & break-even", means: "Your share of each sale; the sales needed to cover fixed costs.", eg: "40% margin; 100 bottles to break even." },
-      { term: "Pitch", means: "A short story that makes people believe in your idea.", eg: "3 minutes, 6 slides, one clear ask." },
+      { term: "Problem", means: "What hurts real people.", eg: "Kids forget to drink water." },
+      { term: "User", means: "Who uses it.", eg: "Riya." },
+      { term: "Customer", means: "Who pays for it.", eg: "Riya's parents, or her school." },
+      { term: "Target audience", means: "Who you build for.", eg: "Students aged 10–15." },
+      { term: "Market size", means: "How many could buy.", eg: "500 bottles in year one." },
+      { term: "Solution", means: "Your fix for the root cause.", eg: "A bottle that reminds you." },
+      { term: "Prototype", means: "A rough model to test.", eg: "Bottle + LED + buzzer." },
+      { term: "MVP", full: "Minimum Viable Product", means: "The simplest version people can use.", eg: "A clip-on ring that blinks." },
+      { term: "USP", full: "Unique Selling Point", means: "What makes you different.", eg: "Works without a phone." },
+      { term: "Cost & price", means: "Cost to make vs price you charge.", eg: "₹450 → ₹750" },
+      { term: "Margin & break-even", means: "Profit share; sales to cover costs.", eg: "40% · 100 bottles" },
+      { term: "Pitch", means: "A short story that convinces.", eg: "3 minutes, 6 slides." },
     ],
     notes:
       "Go through the words with SipBuddy. Ask: who is the user and who is the customer for YOUR idea? Every team must be able to say their MVP in one line.",
@@ -165,15 +165,15 @@ export const deck = {
       { part: "Hollow inside", shape: "Cylinder set to 'Hole'", size: "6.4 cm wide, 21 cm tall" },
       { part: "Finish", shape: "Group + colour", size: "Screenshot front, side, top" },
     ],
-    credit: "Made with Meshy? Add: “3D model generated with Meshy (CC BY 4.0)”",
-    tip: "Tinkercad is what you'll use. Meshy (image-to-3D) is a teacher demo. Always say 'concept render'.",
+    credit: "Measure a real bottle with a ruler first, and use those numbers in your table.",
+    tip: "In Tinkercad: drag a shape, type its size, then group. Call it a 'concept model'.",
     angles: [
       { src: `${M}/build3d_front.webp`, label: "Front" },
       { src: `${M}/build3d_side.webp`, label: "Side" },
       { src: `${M}/build3d_top.webp`, label: "Top" },
     ],
     notes:
-      "Model SipBuddy live in Tinkercad from the table: plan first, then build. Meshy is a teacher demo only; free-plan outputs need the CC BY credit line.",
+      "Model SipBuddy live in Tinkercad from the table: plan first, then build.",
   },
 
   circuit: {
@@ -290,8 +290,6 @@ export const deck = {
       { name: "Canva", domain: "canva.com", url: "https://www.canva.com", use: "Logo and pitch slides", age: "All grades" },
       { name: "Coolors", domain: "coolors.co", url: "https://coolors.co", use: "Pick 2 brand colours", age: "All grades" },
     ],
-    demo: ["Meshy (image to 3D)", "Falstad (see current flow)"],
-    later: ["Tripo", "EasyEDA", "Adobe Express"],
     aiNote:
       "AI chat helpers (like ChatGPT or Gemini) are used only through your teacher, after your team has thought it through. Many have age limits (often 13+).",
     principle: ["Think", "Make", "Check with a tool"],
@@ -304,7 +302,7 @@ export const deck = {
     title: "Five rules every team follows",
     rules: [
       { k: "Verify", d: "Check every fact, number and circuit with a second source or a test." },
-      { k: "Disclose", d: "Name the tools you used and what you changed. Credit Meshy." },
+      { k: "Disclose", d: "Name every tool you used and what you changed yourselves." },
       { k: "Own it", d: "Explain every slide without the screen." },
       { k: "Protect privacy", d: "No names, phone numbers or classmate photos in AI tools." },
       { k: "Respect copyright", d: "No copied brands, logos or characters." },
@@ -326,7 +324,12 @@ export const deck = {
     ticketLabel: "Exit ticket (one line each)",
     ticket: ["What did we think of ourselves today?", "Where did a tool help, and where did it get it wrong?", "What is our next 30-day step?"],
     closing: "AI is an enabler, not a substitute for thinking.",
-    image: { src: `${M}/wrap_team.webp`, label: "Team with their finished product pack" },
+    // New classroom photo: save it as wrap_classroom.png (or .webp). Until then the old photo shows.
+    image: {
+      src: `${M}/wrap_classroom.webp`,
+      fallbacks: [`${M}/wrap_classroom.png`, `${M}/wrap_team.webp`],
+      label: "Team with their finished product pack in their classroom",
+    },
     notes:
       "Collect the pack links and the exit ticket answers. Celebrate the thinking the team did on its own.",
   },
