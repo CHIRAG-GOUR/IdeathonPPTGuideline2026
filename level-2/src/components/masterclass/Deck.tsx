@@ -10,6 +10,9 @@ import SkyBackdrop from "./SkyBackdrop";
 import Chrome from "./Chrome";
 import Hero from "./sections/Hero";
 import Agenda from "./sections/Agenda";
+import Example from "./sections/Example";
+import Terms from "./sections/Terms";
+import Toolkit from "./sections/Toolkit";
 import Think from "./sections/Think";
 import ProblemCard from "./sections/ProblemCard";
 import Build3D from "./sections/Build3D";
@@ -28,8 +31,8 @@ function mixHex(a: string, b: string, t: number) {
   const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
   return `rgb(${pa.map((v, k) => Math.round(v + (pb[k] - v) * t)).join(",")})`;
 }
-/** 0 by day → 1 at night. The switch happens between the Pitch and Responsible AI pages. */
-const nightT = (v: number) => Math.min(1, Math.max(0, (v - 0.83) / 0.05));
+/** 0 by day → 1 at night. The switch happens during the glide from Pitch to Toolkit. */
+const nightT = (v: number) => Math.min(1, Math.max(0, (v - 0.79) / 0.04));
 
 /**
  * The whole AI Masterclass deck. Drop <Deck /> on any page.
@@ -157,6 +160,8 @@ export default function Deck({ homeHref }: { homeHref?: string }) {
             <main>
               <Hero />
               <Agenda />
+              <Example />
+              <Terms />
               <Think />
               <ProblemCard />
               <Build3D />
@@ -164,6 +169,7 @@ export default function Deck({ homeHref }: { homeHref?: string }) {
               <Brand />
               <Money />
               <Pitch />
+              <Toolkit />
               <ResponsibleAI />
               <ExitTicket />
             </main>

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Box, Cpu, Palette, Droplets } from "lucide-react";
 
 /* Small animated SVG illustrations, one per page (shown beside the page title).
    Palette: coral #f0547a, lavender #e5e3ff, periwinkle #9aa4ff, mint #c4ecdf,
@@ -323,6 +324,98 @@ export function PlaneTicket() {
           <path d="M16 26 L40 14 L30 26 Z" fill="#ffd0dc" />
         </motion.g>
       </svg>
+    </Frame>
+  );
+}
+
+
+/* Our example: SipBuddy, with water sloshing, the ring glowing and a soft beep. */
+export function BottleArt() {
+  return (
+    <Frame>
+      <svg width="120" height="104" viewBox="0 0 120 104">
+        <defs>
+          <clipPath id="mc-bottle-clip">
+            <rect x="44" y="28" width="32" height="68" rx="9" />
+          </clipPath>
+        </defs>
+        <rect x="44" y="28" width="32" height="68" rx="9" fill="#e9f6ff" stroke={PERI} strokeWidth="2" />
+        <g clipPath="url(#mc-bottle-clip)">
+          <motion.g animate={{ y: [18, 6, 18] }} transition={{ ...loop, duration: 4 }}>
+            <motion.path
+              d="M30 60 Q 40 55 50 60 T 70 60 T 90 60 V 110 H 30 Z"
+              fill="#9fd3f5"
+              animate={{ x: [-8, 0, -8] }}
+              transition={{ ...loop, duration: 2 }}
+            />
+          </motion.g>
+        </g>
+        <rect x="47" y="12" width="26" height="14" rx="4" fill={CORAL} />
+        <motion.rect
+          x="44" y="26" width="32" height="5" rx="2.5" fill={MINT}
+          animate={{ opacity: [0.5, 1, 0.5] }}
+          transition={{ ...loop, duration: 1.4 }}
+        />
+        {[0, 1, 2].map((i) => (
+          <motion.path key={i} d={`M${86 + i * 7} ${30 - i * 3} q 7 8 0 16`} stroke={CORAL} strokeWidth="2.5" fill="none" strokeLinecap="round"
+            animate={{ opacity: [0, 1, 0] }} transition={{ repeat: Infinity, duration: 1.6, delay: i * 0.25 }} />
+        ))}
+        <text x="22" y="56" fontSize="9" fontWeight="800" fill={INK} opacity="0.55">45m</text>
+      </svg>
+    </Frame>
+  );
+}
+
+/* Startup words: flashcards flipping. */
+export function Flashcards() {
+  const cards = [
+    { t: "MVP", c: "#ffd0dc", r: -14, d: 0 },
+    { t: "USP", c: LAV, r: 0, d: 0.6 },
+    { t: "₹", c: MINT, r: 14, d: 1.2 },
+  ];
+  return (
+    <Frame>
+      <div className="relative w-[110px] h-[80px]" style={{ perspective: 500 }}>
+        {cards.map((k, i) => (
+          <motion.div
+            key={k.t}
+            className="absolute top-2 w-[54px] h-[64px] rounded-xl border-2 border-white shadow-md flex items-center justify-center font-display font-extrabold text-ink"
+            style={{ left: 8 + i * 22, background: k.c, rotate: k.r, fontSize: k.t.length > 1 ? 13 : 22 }}
+            animate={{ rotateY: [0, 180, 360] }}
+            transition={{ repeat: Infinity, duration: 3.6, delay: k.d, ease: "easeInOut", repeatDelay: 1.2 }}
+          >
+            {k.t}
+          </motion.div>
+        ))}
+      </div>
+    </Frame>
+  );
+}
+
+/* Toolkit: the 4 tools popping up one after another. */
+export function Toolbox() {
+  const tools = [
+    { I: Box, c: "#d9efff" },
+    { I: Cpu, c: LAV },
+    { I: Palette, c: "#ffd0dc" },
+    { I: Droplets, c: MINT },
+  ];
+  return (
+    <Frame>
+      <div className="grid grid-cols-2 gap-1.5">
+        {tools.map(({ I, c }, i) => (
+          <motion.span
+            key={i}
+            className="w-10 h-10 rounded-xl flex items-center justify-center text-ink border-2 border-white shadow-sm"
+            style={{ background: c }}
+            animate={{ y: [0, -6, 0], scale: [1, 1.08, 1] }}
+            transition={{ repeat: Infinity, duration: 2.4, delay: i * 0.3, ease: "easeInOut" }}
+          >
+            <I size={18} />
+          </motion.span>
+        ))}
+      </div>
+      <span className="absolute -right-6 -top-5 w-7 h-7 rounded-full bg-coral text-white font-display text-[13px] font-extrabold flex items-center justify-center shadow-md">4</span>
     </Frame>
   );
 }

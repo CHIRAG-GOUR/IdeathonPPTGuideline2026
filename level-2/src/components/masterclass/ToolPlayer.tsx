@@ -3,7 +3,13 @@
 import { useId, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Play, ExternalLink, MonitorPlay } from "lucide-react";
-import type { Tool } from "@/content/tools";
+import { LEVEL_LABEL, type Tool } from "@/content/tools";
+
+const LEVEL_STYLE = {
+  today: "bg-[#dcf6ee] text-[#1f7a5a]",
+  demo: "bg-[#e5e3ff] text-[#4b47a8]",
+  later: "bg-[#f1f1f6] text-[#7a7891]",
+} as const;
 
 const fmt = (s = 0) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
@@ -63,6 +69,11 @@ export default function ToolPlayer({ tools, label = "Watch how each tool works" 
                 className="relative w-3.5 h-3.5 rounded bg-white"
               />
               <span className="relative">{x.name}</span>
+              {x.level !== "today" && (
+                <span className={`relative rounded-full px-1.5 py-px text-[9.5px] font-bold uppercase tracking-wide ${on ? "bg-white/25 text-white" : LEVEL_STYLE[x.level]}`}>
+                  {x.level === "demo" ? "Demo" : "Later"}
+                </span>
+              )}
             </button>
           );
         })}
@@ -119,6 +130,9 @@ export default function ToolPlayer({ tools, label = "Watch how each tool works" 
       {/* Tool info + links */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
         <p className="text-[13px] font-medium text-ink-soft leading-snug min-w-0 flex-1">
+          <span className={`mr-1.5 inline-block rounded-full px-2 py-px text-[10.5px] font-bold uppercase tracking-wide align-middle ${LEVEL_STYLE[t.level]}`}>
+            {LEVEL_LABEL[t.level]}
+          </span>
           <span className="font-bold text-ink">{t.name}: </span>
           {t.desc}
         </p>

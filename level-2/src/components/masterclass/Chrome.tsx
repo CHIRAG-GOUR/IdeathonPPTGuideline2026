@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { Maximize, Minimize, ChevronUp, ChevronDown, ArrowLeft } from "lucide-react";
-import { deck } from "@/content/masterclass";
+import { deck, LOGO_MARK } from "@/content/masterclass";
 import { useNotes } from "./Notes";
 import { useScroller, usePager } from "./Scroll";
 
 const ids = deck.nav.map((n) => n.id);
 
-/** On-screen controls: brand mark (top-left, no bar), fullscreen (top-right corner),
+/** On-screen controls: SkilliZee Pro logo (top-left, every page, no bar), fullscreen (top-right corner),
  *  progress line, side dots, ▲▼ buttons and keyboard paging. */
 export default function Chrome({ homeHref }: { homeHref?: string }) {
   const [active, setActive] = useState(ids[0]);
@@ -93,17 +93,25 @@ export default function Chrome({ homeHref }: { homeHref?: string }) {
             <ArrowLeft size={16} />
           </a>
         )}
-        <button onClick={() => goTo(ids[0])} className="flex items-center gap-2.5 cursor-pointer" aria-label="Back to start">
-          <span className="relative w-9 h-9 rounded-full bg-coral overflow-hidden shadow-md">
-            <span className="absolute -right-2 top-2 w-5 h-5 rounded-full bg-white/90" />
-          </span>
-          <span className="text-left leading-none" style={{ textShadow: onHero ? "0 2px 12px rgba(70,60,170,0.35)" : "0 1px 8px rgba(255,255,255,0.35)" }}>
-            <span className={`block font-display font-extrabold text-[15px] tracking-wide transition-colors ${onHero ? "text-white" : "text-[color:var(--mc-head)]"}`}>
-              {deck.meta.brand}
-            </span>
-            <span className={`block font-mono text-[10.5px] tracking-[0.22em] uppercase mt-0.5 transition-colors ${onHero ? "text-white/90" : "text-[color:var(--mc-sub)]"}`}>
-              {deck.meta.product}
-            </span>
+        <button
+          onClick={() => goTo(ids[0])}
+          aria-label="SkilliZee Pro: back to start"
+          className="flex items-center gap-3 cursor-pointer hover:scale-[1.03] transition-transform"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={LOGO_MARK}
+            alt="SkilliZee Pro"
+            className="h-10 sm:h-11 w-auto"
+            style={{ filter: "drop-shadow(0 0 1.5px rgba(255,255,255,0.95)) drop-shadow(0 0 8px rgba(255,255,255,0.65))" }}
+          />
+          <span
+            className={`hidden sm:block font-mono text-[10px] font-bold uppercase tracking-[0.18em] leading-tight text-left ${onHero ? "text-white" : "text-[color:var(--mc-sub)]"}`}
+            style={{ textShadow: onHero ? "0 1px 10px rgba(70,60,170,0.4)" : "none" }}
+          >
+            AI
+            <br />
+            Masterclass
           </span>
         </button>
       </div>

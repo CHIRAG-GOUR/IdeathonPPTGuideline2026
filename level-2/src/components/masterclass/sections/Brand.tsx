@@ -1,33 +1,35 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Quote, CheckCircle2 } from "lucide-react";
 import { deck } from "@/content/masterclass";
 import { Section, Card, Reveal, Label } from "../ui";
 import ToolPlayer from "../ToolPlayer";
-import ImageSlot from "../ImageSlot";
 import { SwatchFan } from "../Illustrations";
 import { brandTools } from "@/content/tools";
 
-/** Positioning statement with [blanks] drawn as fill-in slots. */
-function Positioning({ text }: { text: string }) {
+/** Positioning statement: blanks shown as labels (template) or filled with SipBuddy's words. */
+function Positioning({ text, filled }: { text: string; filled?: string[] }) {
   const parts = text.split(/(\[[^\]]+\])/g);
   let blank = 0;
   return (
-    <p className="font-display text-[clamp(17px,2vw,24px)] font-semibold leading-[1.6] text-ink">
+    <p className="font-display text-[clamp(15px,1.55vw,19px)] font-semibold leading-[1.6] text-ink">
       {parts.map((p, i) => {
         if (!p.startsWith("[")) return <span key={i}>{p}</span>;
         const n = blank++;
+        const word = filled ? filled[n] : p.slice(1, -1);
         return (
           <motion.span
-            key={i}
+            key={`${i}-${filled ? "f" : "t"}`}
             initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.6 }}
-            transition={{ delay: 0.3 + n * 0.12 }}
-            className="inline-block mx-0.5 rounded-lg bg-coral-soft px-2 text-coral-deep border-b-2 border-dashed border-coral"
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 + n * 0.08 }}
+            className={`inline-block mx-0.5 rounded-lg px-2 border-b-2 border-dashed ${
+              filled ? "bg-[#dcf6ee] text-[#1f7a5a] border-[#4fb38f]" : "bg-coral-soft text-coral-deep border-coral"
+            }`}
           >
-            {p.slice(1, -1)}
+            {word}
           </motion.span>
         );
       })}
@@ -37,20 +39,36 @@ function Positioning({ text }: { text: string }) {
 
 export default function Brand() {
   const d = deck.brand;
+  const [showExample, setShowExample] = useState(true);
   return (
     <Section id="brand" eyebrow={d.eyebrow} title={d.title} notes={d.notes} art={<SwatchFan />}>
       <Reveal delay={0.1}>
-        <Card className="p-6 sm:p-8">
-          <Label className="flex items-center gap-2">
-            <Quote size={14} className="text-coral" /> {d.sayLabel}
-          </Label>
-          <div className="mt-3">
-            <Positioning text={d.positioning} />
+        <Card className="p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Label className="flex items-center gap-2">
+              <Quote size={14} className="text-coral" /> {d.sayLabel}
+            </Label>
+            <div className="relative flex rounded-full bg-[#eef0ff] p-1">
+              {[true, false].map((ex) => (
+                <button
+                  key={String(ex)}
+                  onClick={() => setShowExample(ex)}
+                  className={`relative px-3.5 py-1 rounded-full text-[12.5px] font-bold cursor-pointer ${showExample === ex ? "text-white" : "text-ink-soft hover:text-ink"}`}
+                >
+                  {showExample === ex && <motion.span layoutId="brand-mode" className="absolute inset-0 rounded-full bg-coral" />}
+                  <span className="relative">{ex ? "SipBuddy" : "Template"}</span>
+                </button>
+              ))}
+            </div>
           </div>
+          <div className="mt-3">
+            <Positioning text={d.template} filled={showExample ? d.filled : undefined} />
+          </div>
+          <p className="mt-2 text-[12.5px] font-semibold text-ink-soft">Your team writes these words. Tools only help you design them.</p>
         </Card>
       </Reveal>
 
-      <div className="mt-5 grid md:grid-cols-2 lg:grid-cols-[0.8fr_0.8fr_1.25fr] gap-4">
+      <div className="mt-4 grid md:grid-cols-2 lg:grid-cols-[0.8fr_0.85fr_1.2fr] gap-4">
         <Reveal delay={0.2}>
           <Card className="h-full p-5">
             <Label>Rules</Label>
@@ -83,10 +101,9 @@ export default function Brand() {
         <Reveal delay={0.3}>
           <Card className="h-full p-5">
             <Label>Make the kit</Label>
-            <ImageSlot src={d.image.src} label={d.image.label} className="mt-3 w-full h-20" rounded="rounded-2xl" />
             <ul className="mt-2.5 space-y-1.5">
               {d.kit.map((k, i) => (
-                <li key={k.item} className="flex items-center gap-3 rounded-2xl bg-white/80 border border-line px-3 py-2.5">
+                <li key={k.item} className="flex items-center gap-3 rounded-2xl bg-white/80 border border-line px-3 py-2">
                   <span className="w-7 h-7 rounded-full bg-coral text-white font-mono text-[12px] font-bold flex items-center justify-center shrink-0">
                     {i + 1}
                   </span>

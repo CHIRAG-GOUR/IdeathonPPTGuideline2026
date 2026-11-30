@@ -75,11 +75,11 @@ export function Section({
     <section
       id={id}
       data-section
-      className="relative snap-start min-h-[100svh] flex flex-col justify-center px-5 sm:px-8 lg:px-20 pt-20 pb-12 lg:pt-[76px] lg:pb-8"
+      className="relative snap-start min-h-[100svh] flex flex-col justify-center px-5 sm:px-8 lg:px-20 pt-20 pb-12 lg:pt-[70px] lg:pb-6"
     >
       <div className="w-full max-w-6xl mx-auto">
         {title && (
-          <header className="mb-6 lg:mb-7 flex items-end justify-between gap-6">
+          <header className="mb-5 lg:mb-5 flex items-end justify-between gap-6">
             <div className="min-w-0">
             <Reveal y={16}>
               <div className="flex items-center gap-3">

@@ -57,7 +57,11 @@ export default function Pitch() {
                   </span>
                   <span className="font-mono text-[12px] font-bold text-coral">{s.sec}s</span>
                 </div>
-                <p className="mt-3 text-[15.5px] font-bold text-ink leading-snug">{s.title}</p>
+                <p className="mt-2 text-[15px] font-bold text-ink leading-snug">{s.title}</p>
+                <p className="mt-1 text-[12.5px] font-medium text-ink-soft leading-snug">
+                  <span className="font-bold text-coral-deep">SipBuddy: </span>
+                  {s.eg}
+                </p>
               </Card>
             </Reveal>
           ))}

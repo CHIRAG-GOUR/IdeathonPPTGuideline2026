@@ -125,6 +125,7 @@ export default function Money() {
                 {units.toLocaleString("en-IN")}
               </motion.p>
               <p className="text-[13px] font-semibold text-ink-soft mt-1">units to break even</p>
+              <p className="text-[12px] font-medium text-ink-soft mt-1">{d.fixedNote}</p>
             </div>
           </Card>
         </Reveal>
@@ -137,9 +138,12 @@ export default function Money() {
             </Label>
             <ul className="mt-3 space-y-2.5">
               {d.questions.map((q, i) => (
-                <li key={q} className="flex gap-3 rounded-2xl bg-white/80 border border-line px-3.5 py-3">
+                <li key={q.q} className="flex gap-3 rounded-2xl bg-white/80 border border-line px-3.5 py-2.5">
                   <span className="font-mono text-[12px] font-bold text-coral mt-0.5">Q{i + 1}</span>
-                  <span className="text-[14.5px] font-semibold text-ink leading-snug">{q}</span>
+                  <span className="leading-snug">
+                    <span className="block text-[14px] font-bold text-ink">{q.q}</span>
+                    <span className="block text-[13px] font-medium text-ink-soft">{q.a}</span>
+                  </span>
                 </li>
               ))}
             </ul>
@@ -152,7 +156,7 @@ export default function Money() {
           onClick={reset}
           className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink-soft hover:text-coral cursor-pointer"
         >
-          <RotateCcw size={13} /> Back to the worked examples (₹450 / ₹750 and ₹30,000 / ₹300)
+          <RotateCcw size={13} /> Back to SipBuddy&rsquo;s numbers (₹450 / ₹750 and ₹30,000 / ₹300)
         </button>
       )}
     </Section>
