@@ -56,8 +56,6 @@ export default function ExitTicket() {
         {/* Exit ticket: styled as a tear-off ticket */}
         <Reveal delay={0.2}>
           <div className="relative h-full rounded-3xl bg-white/85 backdrop-blur border border-white shadow-[0_24px_60px_-30px_rgba(60,50,160,0.45)] p-5 sm:p-6">
-            <span className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#eef0ff]" />
-            <span className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#eef0ff]" />
             <Label className="flex items-center gap-2">
               <Ticket size={14} className="text-coral" /> {d.ticketLabel}
             </Label>

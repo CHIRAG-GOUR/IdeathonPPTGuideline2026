@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, Sparkles, Lightbulb, Box, Palette, Mic } from "lucide-react";
+import { ArrowDown, Lightbulb, Box, Palette, Mic } from "lucide-react";
 import { deck } from "@/content/masterclass";
 import { useScroller, usePager } from "../Scroll";
 
@@ -83,7 +83,7 @@ export default function Hero() {
           transition={{ delay: 1.7, duration: 0.8 }}
           className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-white/70 backdrop-blur px-4 py-2 text-[15px] sm:text-[17px] font-semibold text-ink"
         >
-          <Sparkles size={17} className="text-coral" /> {d.tagline}
+          {d.tagline}
         </motion.p>
 
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2 }} className="mt-8">
